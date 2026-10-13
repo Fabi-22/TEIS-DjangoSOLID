@@ -17,7 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 
+from tienda_app.api.views import CompraAPIView, LibroListAPIView
+
 urlpatterns = [
+    path("api/v1/comprar/", CompraAPIView.as_view(), name="comprar"),
+    path("api/v1/libros/", LibroListAPIView.as_view(), name="libros"),
+    path("api/v1/productos/", LibroListAPIView.as_view(), name="productos"),
     path('admin/', admin.site.urls),
     path('tienda/', include('tienda_app.urls')),
 ]

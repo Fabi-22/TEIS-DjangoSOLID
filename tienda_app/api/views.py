@@ -33,6 +33,13 @@ class CompraAPIView(APIView):
     Rápida: la lógica de negocio no cambia, solo cambia quién la llama.
     """
 
+    def get(self, request):
+        return JsonResponse({
+            "servicio": "Tienda API", "estado": "disponible",
+            "metodo_compra": "POST", "catalogo": "/api/v1/libros/",
+            "ejemplo": {"libro_id": 1, "direccion_envio": "Direccion de prueba"},
+        }, json_dumps_params={"indent": 2})
+
     def post(self, request):
         # 1. Validación de datos de entrada (Adapter)
         serializer = OrdenInputSerializer(data=request.data)
